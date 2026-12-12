@@ -1,48 +1,40 @@
 # Last Train Home
 
-Jogo web 2D em `Phaser + TypeScript + Vite` com foco em:
+Jogo 2D para navegador em que o trem é a base entre as partidas. O projeto combina progressão persistente, líderes felinos com maestria e eventos por horário. Dá para jogar com teclado ou por gestos de deslizar no celular.
 
-- progressao forte entre runs
-- hub persistente no trem
-- lideres felinos com maestria
-- eventos por horario
-- suporte a teclado e touch com swipe
+**Tecnologias:** Phaser, TypeScript, Vite, Vitest e Playwright.
 
-Build atual:
+[Build de demonstração](https://gameweb-xi.vercel.app) · [Documentação do projeto](docs/README.md)
 
-- release candidate publicado em [https://gameweb-xi.vercel.app](https://gameweb-xi.vercel.app)
-- codigo publicado em [https://github.com/Jampras/last-train-home](https://github.com/Jampras/last-train-home)
+## Como rodar
 
-## Comandos
+Use Node.js 22.13+ dentro da série 22 ou uma versão LTS mais recente e compatível.
 
-- `npm run dev`
-- `npm run build`
-- `npm run lint`
-- `npm run test`
-- `npm run test:smoke -- --url=http://127.0.0.1:4173`
-- `npm run test:smoke:mobile -- --url=http://127.0.0.1:4173`
+```bash
+npm ci
+npm run dev
+```
 
-## Fluxo recomendado
+## Validação local
 
-1. subir `npm run dev`
-2. rodar `npm run lint`
-3. rodar `npm run test`
-4. rodar smoke desktop
-5. rodar smoke mobile
-6. gerar `npm run build`
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-## Estrutura
+Para os testes rápidos de navegação, instale o Chromium do Playwright (`npx playwright install chromium`) e deixe `npm run preview -- --port 4173` rodando em outro terminal após o build:
 
-- [src/app/bootstrap/startApp.ts](C:\Users\Jotape\Documents\gameweb\src\app\bootstrap\startApp.ts): bootstrap da aplicacao, HUD, input e integracao Phaser
-- [src/game/simulation/core/createGameStore.ts](C:\Users\Jotape\Documents\gameweb\src\game\simulation\core\createGameStore.ts): simulacao principal e progressao
-- [src/phaser/scenes/PrologueScene.ts](C:\Users\Jotape\Documents\gameweb\src\phaser\scenes\PrologueScene.ts): prologo jogavel
-- [src/phaser/scenes/TrainHubScene.ts](C:\Users\Jotape\Documents\gameweb\src\phaser\scenes\TrainHubScene.ts): hub do trem
-- [src/phaser/scenes/StationRunScene.ts](C:\Users\Jotape\Documents\gameweb\src\phaser\scenes\StationRunScene.ts): run lateral
-- [scripts/playtest-smoke.mjs](C:\Users\Jotape\Documents\gameweb\scripts\playtest-smoke.mjs): smoke test automatizado desktop/mobile
+```bash
+npm run test:smoke -- --url=http://127.0.0.1:4173
+npm run test:smoke:mobile -- --url=http://127.0.0.1:4173
+```
 
-## Documentacao
+## Por onde começar no código
 
-- [docs/00-current-status.md](C:\Users\Jotape\Documents\gameweb\docs\00-current-status.md)
-- [docs/README.md](C:\Users\Jotape\Documents\gameweb\docs\README.md)
-- [docs/09-qa-and-definition-of-done.md](C:\Users\Jotape\Documents\gameweb\docs\09-qa-and-definition-of-done.md)
-- [docs/11-hardening-and-ops.md](C:\Users\Jotape\Documents\gameweb\docs\11-hardening-and-ops.md)
+- [Inicialização da aplicação](src/app/bootstrap/startApp.ts): HUD, controles e integração com o Phaser.
+- [Simulação e progressão](src/game/simulation/core/createGameStore.ts): estado do jogo e regras de progressão.
+- Cenas: [prólogo](src/phaser/scenes/PrologueScene.ts), [trem](src/phaser/scenes/TrainHubScene.ts) e [estação](src/phaser/scenes/StationRunScene.ts).
+- [Script dos testes rápidos](scripts/playtest-smoke.mjs).
+
+Para acompanhar o desenvolvimento: [estado atual](docs/00-current-status.md), [critérios de qualidade](docs/09-qa-and-definition-of-done.md) e [operação](docs/11-hardening-and-ops.md).
